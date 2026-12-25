@@ -6,7 +6,7 @@ body {
   height: 100vh;
   flex-direction: column;
   margin: 0;
-  background-image: url(./foto.png);
+  background-image: url();
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
