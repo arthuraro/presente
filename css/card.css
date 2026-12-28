@@ -18,33 +18,27 @@ body {
   width: 250px;
   height: 350px;
   cursor: pointer;
-  transform-style: preserve-3d;
-  transform: perspective(2500px);
-  transition: 4s;
+  perspective: 2500px;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
 }
 
 .birthdayCard:hover {
-  transform: perspective(2500px) rotate(5deg);
-  box-shadow: inset 100px 20px 100px rgba(0,0,0,.15), 0 10px 100px rgba(0,0,0,0.3);
+  transform: rotate(4deg);
+  box-shadow: inset 100px 20px 100px rgba(0, 0, 0, 0.15), 0 10px 100px rgba(0, 0, 0, 0.3);
 }
 
 .birthdayCard:hover .cardFront {
-  transform: rotateY(-160deg); 
+  transform: rotateY(-160deg);
 }
 
-.birthdayCard:hover .front-text {
-  display: none;
-}
-
-.birthdayCard:hover .wrap-decoTwo {
-  display: none;
-}
-
+.birthdayCard:hover .front-text,
+.birthdayCard:hover .wrap-decoTwo,
 .birthdayCard:hover .plate {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* Style the front of the card */
+/* Frente do cartão */
 .cardFront {
   position: relative;
   background-color: pink;
@@ -52,38 +46,56 @@ body {
   height: 350px;
   overflow: hidden;
   transform-origin: left;
-  box-shadow: inset 100px 20px 100px rgba(0,0,0,.13), 30px 0 50px rgba(0,0,0,0.1);
-  transition: .4s;
-}
-
-.happy, .toyou {
-  position: relative;
-  font-family: didot;
-  text-align: center;
+  transform-style: preserve-3d;
   backface-visibility: hidden;
-  font-size: 30px; 
+  box-shadow: inset 100px 20px 100px rgba(0, 0, 0, 0.13), 30px 0 50px rgba(0, 0, 0, 0.1);
+  transition: transform 0.6s ease;
+  z-index: 2;
 }
 
-.happy {
-  top: 198px;
+.front-text {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  padding: 18px 14px 28px;
+  box-sizing: border-box;
+  transition: opacity 0.2s ease;
 }
 
+.happy,
+.toyou,
+.bday {
+  position: static;
+  margin: 0;
+  max-width: 100%;
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.15;
+  color: #333;
+}
+
+.happy,
 .toyou {
-  top: 123px;
+  font-family: Didot, "Times New Roman", serif;
 }
 
 .bday {
-  position: relative;
-  font-family: arial;
-  font-size: 30px;
-  text-align: center;
-  top: 163px;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.5px;
 }
 
+/* Decorações e bolo */
 .wrap-deco {
   position: absolute;
   top: -230px;
   left: -200px;
+  pointer-events: none;
 }
 
 .decorations {
@@ -94,7 +106,12 @@ body {
   border-radius: 50%;
 }
 
-.decorations:before, .decorations:after, .decorationsTwo:before, .decorationsTwo:after, .decorationsThree:before, .decorationsThree:after {
+.decorations:before,
+.decorations:after,
+.decorationsTwo:before,
+.decorationsTwo:after,
+.decorationsThree:before,
+.decorationsThree:after {
   content: "";
   position: absolute;
   border-left: 20px solid transparent;
@@ -124,7 +141,8 @@ body {
   transform: rotate(-30deg);
 }
 
-.decorationsTwo:after, .decorationsThree:after {
+.decorationsTwo:after,
+.decorationsThree:after {
   border-top: 40px solid #9b5de5;
   top: 238px;
   left: 355px;
@@ -135,7 +153,9 @@ body {
   transform: scaleX(-1);
   position: absolute;
   top: -230px;
-  left: 445px; 
+  left: 445px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
 .decorationsThree:before {
@@ -152,6 +172,8 @@ body {
   background-color: #00bbf9;
   left: 60px;
   top: 213px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
 .cake {
@@ -209,38 +231,53 @@ body {
   left: 57px;
 }
 
+/* Parte interna do cartão */
 .cardInside {
   position: absolute;
   background-color: pink;
   width: 250px;
   height: 350px;
-  z-index: -1;
   left: 0;
   top: 0;
-  box-shadow: inset 100px 20px 100px rgba(0,0,0,0.2);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  box-shadow: inset 100px 20px 100px rgba(0, 0, 0, 0.2);
 }
 
 .inside-text {
-  position: relative;
-  top: -160px;
-  transform: scale(0.7);
+  width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .wishes {
-  position: relative;
-  top: -100px;
-  margin: 25px;
-  font-size: larger;
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.25;
 }
 
-p {
-  font-family: 'Brush Script MT';
+.birthdayCard p {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
   color: #333;
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 0 0 10px;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .name {
-  margin-left: 150px;
-  font-size: 15px;
+  text-align: right;
+  font-size: 14px;
+  margin-top: 14px;
+  margin-bottom: 0;
 }
 
 button {
@@ -260,7 +297,7 @@ button:hover {
 }
 
 #exemplo {
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
@@ -268,6 +305,7 @@ button:hover {
   color: white;
   text-align: center;
   padding: 5px;
+  box-sizing: border-box;
 }
 
 /* Ajustes apenas para Mobile (telas até 768px) */
@@ -279,10 +317,10 @@ button:hover {
   }
 
   .birthdayCard {
-    transform: perspective(2500px) scale(0.8);
+    transform: scale(0.8);
   }
 
   .birthdayCard:hover {
-    transform: perspective(2500px) scale(0.8) rotate(5deg);
+    transform: scale(0.8) rotate(4deg);
   }
 }
