@@ -1,4 +1,4 @@
-/* Base styles for larger screens */
+/* Foto de fundo para PC */
 body {
   display: flex;
   align-items: center;
@@ -7,17 +7,10 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
-  background-image: url(./fundo.jpeg);
+  background-image: url(./fundo-pc.jpeg);
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-}
-
-@media (max-width: 768px) {
-  body {
-    background-position: 50%;
-    background-attachment: scroll;
-  }
 }
 
 .birthdayCard {
@@ -266,7 +259,6 @@ button:hover {
   background-color: #d14ba3;
 }
 
-
 #exemplo {
   position: absolute;
   bottom: 0;
@@ -276,4 +268,21 @@ button:hover {
   color: white;
   text-align: center;
   padding: 5px;
+}
+
+/* Ajustes apenas para Mobile (telas até 768px) */
+@media (max-width: 768px) {
+  body {
+    background-image: url(./fundo-mobile.jpeg);
+    background-position: 50%;
+    background-attachment: scroll;
+  }
+
+  .birthdayCard {
+    transform: perspective(2500px) scale(0.8);
+  }
+
+  .birthdayCard:hover {
+    transform: perspective(2500px) scale(0.8) rotate(5deg);
+  }
 }
