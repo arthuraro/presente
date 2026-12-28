@@ -15,7 +15,7 @@ body {
 
 @media (max-width: 768px) {
   body {
-    background-position: right center;
+    background-position: 50%;
     background-attachment: scroll;
   }
 }
