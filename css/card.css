@@ -3,14 +3,21 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh; /* Fallback para navegadores antigos */
-  min-height: 100dvh; /* Corrige o problema da barra do navegador no mobile */
   flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background-image: url(./fundo.jpeg);
   background-repeat: no-repeat;
-  background-position: center center;
+  background-position: center;
   background-size: cover;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-position: right center;
+    background-attachment: scroll;
+  }
 }
 
 .birthdayCard {
